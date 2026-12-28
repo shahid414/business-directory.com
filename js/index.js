@@ -10,9 +10,19 @@
   });
 
   var chipsEl = document.getElementById('categoryChips');
-  chipsEl.innerHTML = CATEGORIES.map(function (c) {
-    return '<a class="chip" href="browse.html' + queryString({ category: c }) + '">' + esc(c) + '</a>';
-  }).join('');
+  function renderChips(names) {
+    chipsEl.innerHTML = names.map(function (c) {
+      return '<a class="chip" href="browse.html' + queryString({ category: c }) + '">' + esc(c) + '</a>';
+    }).join('');
+  }
+  renderChips(CATEGORIES);
+  loadCategories().then(function (tree) {
+    if (tree && tree.length) {
+      renderChips(tree.map(function (c) { return c.name; }));
+      var statCats = document.getElementById('statCats');
+      if (statCats) statCats.textContent = tree.length;
+    }
+  });
 
   apiGet('/api/businesses?country=' + (window.BDCountry ? window.BDCountry.current() : 'us'))
     .then(function (data) {
@@ -46,4 +56,16 @@
       document.getElementById('latestWrap').innerHTML =
         '<div class="empty">Listings could not be loaded right now. Please try again later.</div>';
     });
+
+  // Top cities per country (real city names, links only)
+  var cityChips = document.getElementById('cityChips');
+  if (cityChips) {
+    var pk = window.BDCountry && window.BDCountry.current() === 'pk';
+    var cities = pk
+      ? ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta']
+      : ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Miami', 'Dallas', 'Seattle'];
+    cityChips.innerHTML = cities.map(function (c) {
+      return '<a class="chip" href="browse.html' + queryString({ city: c }) + '">' + esc(c) + '</a>';
+    }).join('');
+  }
 })();
