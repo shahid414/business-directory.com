@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Your Business — LocalPro Directory</title>
+<meta name="description" content="Add your local business to the directory for free. Listings go live after a quick review.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="admin.html">Admin</a>
+      <a class="btn-add" href="add.html">Add Your Business</a>
+    </nav>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h1>Add Your Business</h1>
+    <p class="section-sub">Free listing. Fill in your details — your business goes live after a quick review.</p>
+
+    <div class="notice hidden" id="formNotice"></div>
+
+    <div class="panel">
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <select id="country" required>
+              <option value="us">United States</option>
+              <option value="pk">Pakistan</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="name">Business Name <span class="req">*</span></label>
+            <input type="text" id="name" maxlength="120" required placeholder="e.g. Fort Pierce Pro Drain &amp; Sewer">
+          </div>
+          <div class="field">
+            <label for="category">Category <span class="req">*</span></label>
+            <select id="category" required></select>
+          </div>
+          <div class="field">
+            <label for="price_tier">Price Range</label>
+            <select id="price_tier">
+              <option value="$">$ — Budget</option>
+              <option value="$$" selected>$$ — Moderate</option>
+              <option value="$$$">$$$ — Premium</option>
+              <option value="$$$$">$$$$ — Luxury</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">City <span class="req">*</span></label>
+            <input type="text" id="city" maxlength="80" required placeholder="e.g. Fort Pierce">
+          </div>
+          <div class="field">
+            <label for="state" id="stateLabel">State</label>
+            <input type="text" id="state" maxlength="40" placeholder="e.g. FL">
+          </div>
+          <div class="field">
+            <label for="zip" id="zipLabel">ZIP Code</label>
+            <input type="text" id="zip" maxlength="20" placeholder="e.g. 34950">
+          </div>
+          <div class="field">
+            <label for="address">Street Address</label>
+            <input type="text" id="address" maxlength="200" placeholder="e.g. 1202 S 25th St">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" maxlength="30" placeholder="e.g. (772) 208-9844">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" maxlength="120" placeholder="you@business.com">
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input type="url" id="website" maxlength="200" placeholder="https://yourbusiness.com">
+          </div>
+          <div class="field">
+            <label for="hours">Opening Hours</label>
+            <input type="text" id="hours" maxlength="200" placeholder="e.g. Open 24 hours / Mon–Fri 8am–6pm">
+          </div>
+          <div class="field">
+            <label for="owner_name">Your Name (not shown publicly)</label>
+            <input type="text" id="owner_name" maxlength="80" placeholder="Owner / contact person">
+          </div>
+          <div class="field full">
+            <label for="services">Services (comma separated)</label>
+            <input type="text" id="services" maxlength="600" placeholder="e.g. Drain cleaning, hydro jetting, camera inspection">
+          </div>
+          <div class="field full">
+            <label for="description">Description</label>
+            <textarea id="description" maxlength="1200" placeholder="Tell customers what you do, your experience, guarantees, service area…"></textarea>
+          </div>
+        </div>
+        <button class="btn amber" type="submit" id="submitBtn">Submit for Review</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>LocalPro Directory — find trusted local businesses near you.</div>
+    <div><a href="add.html">Add Your Business</a> &middot; <a href="browse.html">Browse Businesses</a></div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/add.js"></script>
+<script src="/js/country.js"></script>
+</body>
+</html>

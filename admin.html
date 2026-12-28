@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — LocalPro Directory</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="admin.html">Admin</a>
+      <a class="btn-add" href="add.html">Add Your Business</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Login -->
+  <div id="loginView" class="login-box">
+    <div class="panel">
+      <h1>Admin Login</h1>
+      <p class="muted">Enter the admin password to manage listings.</p>
+      <div class="notice hidden" id="loginNotice"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminPw">Password</label>
+          <input type="password" id="adminPw" autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit" id="loginBtn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div id="panelView" class="hidden">
+    <div class="detail-head">
+      <h1>Admin Panel</h1>
+    </div>
+
+    <div class="admin-tabs" id="adminTabs">
+      <button type="button" data-tab="dashboard" class="active">Dashboard</button>
+      <button type="button" data-tab="listings">All Listings</button>
+      <button type="button" data-tab="review">Review Queue <span id="pendingCount"></span></button>
+      <button type="button" data-tab="categories">Categories</button>
+      <button type="button" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="notice hidden" id="panelNotice"></div>
+
+    <!-- Dashboard -->
+    <div id="tab-dashboard">
+      <div class="kpis" id="kpiRow"></div>
+      <div class="panel">
+        <h2>Listings by Category</h2>
+        <div id="catBars"></div>
+      </div>
+      <div class="panel mt">
+        <h2>Top Cities</h2>
+        <div id="topCities"></div>
+      </div>
+      <div class="panel mt">
+        <h2>Recent Submissions</h2>
+        <div id="recentList"></div>
+      </div>
+    </div>
+
+    <!-- All Listings -->
+    <div id="tab-listings" class="hidden">
+      <div class="filters">
+        <input type="text" id="aSearch" placeholder="Search name, service…" aria-label="Search">
+        <select id="aStatus" aria-label="Status">
+          <option value="">All Statuses</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <select id="aCategory" aria-label="Category"></select>
+        <select id="aSort" aria-label="Sort">
+          <option value="newest">Newest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <button class="btn" id="aSearchBtn" type="button">Search</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <input type="checkbox" id="selectAll" style="width:17px;height:17px;"> Select all on this page
+      </label>
+      <div class="bulk-bar hidden" id="bulkBar">
+        <span id="bulkCount"></span>
+        <button class="btn small" id="bulkApprove" type="button">Approve Selected</button>
+        <button class="btn small" id="bulkReject" type="button">Reject Selected</button>
+        <button class="btn small" id="bulkDelete" type="button">Delete Selected</button>
+      </div>
+      <div id="listingsWrap"></div>
+    </div>
+
+    <!-- Review Queue -->
+    <div id="tab-review" class="hidden">
+      <p>
+        <button class="btn amber" id="approveAllBtn" type="button">Approve All Pending</button>
+      </p>
+      <div id="reviewWrap"></div>
+    </div>
+
+    <!-- Categories -->
+    <div id="tab-categories" class="hidden">
+      <div class="panel">
+        <h2>Categories</h2>
+        <div id="categoriesWrap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <h2>Edit Listing</h2>
+    <form id="editForm">
+      <input type="hidden" id="e_id">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="e_name">Business Name</label>
+          <input type="text" id="e_name" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="e_category">Category</label>
+          <select id="e_category"></select>
+        </div>
+        <div class="field">
+          <label for="e_status">Status</label>
+          <select id="e_status">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="e_city">City</label>
+          <input type="text" id="e_city" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="e_state">State</label>
+          <input type="text" id="e_state" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="e_zip">ZIP</label>
+          <input type="text" id="e_zip" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="e_address">Address</label>
+          <input type="text" id="e_address" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="e_phone">Phone</label>
+          <input type="tel" id="e_phone" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="e_email">Email</label>
+          <input type="email" id="e_email" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="e_website">Website</label>
+          <input type="url" id="e_website" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="e_hours">Hours</label>
+          <input type="text" id="e_hours" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="e_owner_name">Owner Name</label>
+          <input type="text" id="e_owner_name" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="e_price_tier">Price Range</label>
+          <select id="e_price_tier">
+            <option value="$">$</option>
+            <option value="$$">$$</option>
+            <option value="$$$">$$$</option>
+            <option value="$$$$">$$$$</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="e_services">Services (comma separated)</label>
+          <input type="text" id="e_services" maxlength="600">
+        </div>
+        <div class="field full">
+          <label for="e_description">Description</label>
+          <textarea id="e_description" maxlength="1200"></textarea>
+        </div>
+        <div class="field full">
+          <label style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="e_featured" style="width:17px;height:17px;"> Featured listing
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" type="submit">Save Changes</button>
+        <button class="btn secondary" type="button" id="editCancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>LocalPro Directory — Admin</div>
+    <div><a href="index.html">View Site</a></div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+<script src="/js/country.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — LocalPro Directory</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+<nav class="main-nav"><a href="index.html">Home</a><a href="browse.html">Browse</a>
+<a href="login.html">Login</a><a class="btn-add" href="add.html">Add Your Business</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Create Business Owner Account</h1>
+<p class="section-sub">Register, add your business, and manage your listing. New listings go live after admin approval.</p>
+<div class="notice hidden" id="formNotice"></div>
+<div class="panel"><form id="registerForm" novalidate>
+<div class="field"><label for="displayName">Your Name</label>
+<input type="text" id="displayName" autocomplete="name"></div>
+<div class="field"><label for="country">Country</label>
+<select id="country"><option value="us">United States</option>
+<option value="pk">Pakistan</option></select></div>
+<div class="field"><label for="email">Email</label>
+<input type="email" id="email" required autocomplete="email"></div>
+<div class="field"><label for="password">Password</label>
+<input type="password" id="password" required minlength="8" autocomplete="new-password"></div>
+<button type="submit" class="btn-primary">Create Account</button>
+<p>Already registered? <a href="login.html">Login</a></p>
+</form></div></div></section>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var notice = document.getElementById('formNotice');
+  BDAuth.register(document.getElementById('email').value.trim(),
+                  document.getElementById('password').value,
+                  document.getElementById('displayName').value.trim(),
+                  document.getElementById('country').value)
+    .then(function (data) {
+      if (data.access_token) { location.href = '/dashboard.html'; return; }
+      notice.textContent = 'Account created. Please check your email to confirm, then login.';
+      notice.classList.remove('hidden');
+    })
+    .catch(function (err) {
+      notice.textContent = err.message;
+      notice.classList.remove('hidden');
+    });
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>

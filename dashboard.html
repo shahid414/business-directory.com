@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — LocalPro Directory</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+<nav class="main-nav"><a href="index.html">Home</a><a href="browse.html">Browse</a>
+<a href="#" id="logoutLink">Logout</a><a class="btn-add" href="add.html">Add Your Business</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>My Listings</h1>
+<p class="section-sub" id="dashSub">Loading your listings…</p>
+<div id="myListings"></div>
+</div></section>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+if (BDAuth.requireLogin()) {
+  document.getElementById('logoutLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    BDAuth.logout().then(function () { location.href = '/login.html'; });
+  });
+  // Owner listings come from the API with the owner's access token;
+  // the server returns only this owner's rows (RLS + API check).
+  fetch('/api/businesses?mine=1', {
+    headers: { Authorization: 'Bearer ' + BDAuth.accessToken() },
+  }).then(function (r) { return r.json(); }).then(function (data) {
+    var list = data.businesses || [];
+    document.getElementById('dashSub').textContent =
+      list.length ? 'Status shows pending until an admin approves each listing.'
+                  : 'No listings yet. Add your first business.';
+    document.getElementById('myListings').innerHTML = list.map(function (b) {
+      return '<div class="panel"><strong>' + esc(b.name) + '</strong> — ' +
+        esc(b.city || '') + ' · <em>' + esc(b.status) + '</em></div>';
+    }).join('');
+  }).catch(function () {
+    document.getElementById('dashSub').textContent = 'Listings could not be loaded.';
+  });
+}
+</script>
+<script src="/js/country.js"></script>
+</body></html>

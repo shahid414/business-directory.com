@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/usa", "destination": "/browse.html?country=us" },
+    { "source": "/usa/:region", "destination": "/browse.html?country=us&region=:region" },
+    { "source": "/usa/:region/:city", "destination": "/browse.html?country=us&region=:region&city=:city" },
+    { "source": "/usa/:region/:city/:category", "destination": "/browse.html?country=us&region=:region&city=:city&category=:category" },
+    { "source": "/pakistan", "destination": "/browse.html?country=pk" },
+    { "source": "/pakistan/:region", "destination": "/browse.html?country=pk&region=:region" },
+    { "source": "/pakistan/:region/:city", "destination": "/browse.html?country=pk&region=:region&city=:city" },
+    { "source": "/pakistan/:region/:city/:category", "destination": "/browse.html?country=pk&region=:region&city=:city&category=:category" }
+  ]
+}

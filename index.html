@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalPro Directory — Find Trusted Local Businesses</title>
+<meta name="description" content="Search local businesses by service and city. Plumbers, drain cleaning, appliance repair, electricians and more — with phone numbers, hours and directions.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="admin.html">Admin</a>
+      <a class="btn-add" href="add.html">Add Your Business</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Find a Trusted Local Business</h1>
+    <p>Search plumbers, drain cleaners, appliance repair pros and more — by service and city.</p>
+    <form class="search-bar" id="searchForm">
+      <input type="text" id="q" placeholder="What do you need? e.g. drain cleaning" aria-label="Search keyword">
+      <input type="text" id="city" placeholder="City" aria-label="City">
+      <button type="submit">Search</button>
+    </form>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="statTotal">–</div><div class="lbl">Businesses</div></div>
+      <div class="stat"><div class="num" id="statCats">–</div><div class="lbl">Categories</div></div>
+      <div class="stat"><div class="num" id="statCities">–</div><div class="lbl">Cities</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Browse by Category</h2>
+    <p class="section-sub">Pick a service to see local businesses near you.</p>
+    <div class="chips" id="categoryChips"></div>
+  </div>
+</section>
+
+<section class="block hidden" id="featuredSection">
+  <div class="wrap">
+    <h2>Featured Businesses</h2>
+    <div class="grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Latest Businesses</h2>
+    <div id="latestWrap">
+      <div class="grid" id="latestGrid"></div>
+    </div>
+    <p class="mt"><a class="btn secondary" href="browse.html">Browse All Businesses</a></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="panel" style="text-align:center;">
+      <h2>Own a Local Business?</h2>
+      <p class="muted">Add your business to the directory for free. Your listing goes live after a quick review.</p>
+      <a class="btn amber" href="add.html">Add Your Business — Free</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>LocalPro Directory — find trusted local businesses near you.</div>
+    <div><a href="add.html">Add Your Business</a> &middot; <a href="browse.html">Browse Businesses</a></div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/index.js"></script>
+<script src="/js/country.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/seo.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — LocalPro Directory</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+<nav class="main-nav"><a href="index.html">Home</a><a href="browse.html">Browse</a>
+<a href="register.html">Register</a><a class="btn-add" href="add.html">Add Your Business</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Business Owner Login</h1>
+<div class="notice hidden" id="formNotice"></div>
+<div class="panel"><form id="loginForm" novalidate>
+<div class="field"><label for="email">Email</label>
+<input type="email" id="email" required autocomplete="email"></div>
+<div class="field"><label for="password">Password</label>
+<input type="password" id="password" required autocomplete="current-password"></div>
+<button type="submit" class="btn-primary">Login</button>
+<p>No account yet? <a href="register.html">Register as a business owner</a></p>
+</form></div></div></section>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var notice = document.getElementById('formNotice');
+  BDAuth.login(document.getElementById('email').value.trim(),
+               document.getElementById('password').value)
+    .then(function () {
+      var next = new URLSearchParams(location.search).get('next');
+      location.href = next || '/dashboard.html';
+    })
+    .catch(function (err) {
+      notice.textContent = err.message;
+      notice.classList.remove('hidden');
+    });
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>

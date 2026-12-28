@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Businesses — LocalPro Directory</title>
+<meta name="description" content="Browse and search local businesses by category and city.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="admin.html">Admin</a>
+      <a class="btn-add" href="add.html">Add Your Business</a>
+    </nav>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h1>Browse Businesses</h1>
+    <div class="filters">
+      <input type="text" id="fKeyword" placeholder="Search name, service…" aria-label="Keyword">
+      <select id="fCategory" aria-label="Category"></select>
+      <input type="text" id="fCity" placeholder="City" aria-label="City">
+      <select id="fSort" aria-label="Sort">
+        <option value="newest">Newest first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <button class="btn" id="fSearch" type="button">Search</button>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div id="resultsWrap">
+      <div class="grid" id="resultsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>LocalPro Directory — find trusted local businesses near you.</div>
+    <div><a href="add.html">Add Your Business</a> &middot; <a href="browse.html">Browse Businesses</a></div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/browse.js"></script>
+<script src="/js/country.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/seo.js"></script>
+</body>
+</html>
