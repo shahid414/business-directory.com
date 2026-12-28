@@ -117,14 +117,40 @@ function bizCard(b) {
   );
 }
 
+// Categories come from the database (general directory); the
+// hardcoded list above is only a fallback if the API is down.
+var CATEGORY_TREE = null;
+function loadCategories() {
+  if (CATEGORY_TREE) return Promise.resolve(CATEGORY_TREE);
+  return apiGet('/api/categories').then(function (data) {
+    CATEGORY_TREE = data.categories || [];
+    return CATEGORY_TREE;
+  }).catch(function () { return []; });
+}
+
 function fillCategorySelect(select, includeAll) {
-  var html = '';
-  if (includeAll) html += '<option value="">All Categories</option>';
-  else html += '<option value="">Select a category</option>';
-  CATEGORIES.forEach(function (c) {
-    html += '<option value="' + esc(c) + '">' + esc(c) + '</option>';
-  });
-  select.innerHTML = html;
+  function render(tree) {
+    var html = '';
+    if (includeAll) html += '<option value="">All Categories</option>';
+    else html += '<option value="">Select a category</option>';
+    if (tree && tree.length) {
+      tree.forEach(function (c) {
+        html += '<optgroup label="' + esc(c.name) + '">';
+        html += '<option value="' + esc(c.name) + '">' + esc(c.name) + '</option>';
+        (c.subcategories || []).forEach(function (s) {
+          html += '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>';
+        });
+        html += '</optgroup>';
+      });
+    } else {
+      CATEGORIES.forEach(function (c) {
+        html += '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+      });
+    }
+    select.innerHTML = html;
+  }
+  render(null);
+  loadCategories().then(render);
 }
 
 function showNotice(el, type, text) {
