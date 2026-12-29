@@ -119,6 +119,14 @@ async function handleGet(req, res) {
   const q = req.query || {};
   const admin = isAdmin(req);
 
+  if (q.slug) {
+    const r = await fetch(sbUrl('businesses?slug=eq.' + encodeURIComponent(cleanTerm(q.slug)) + '&select=*'), { headers: sbHeaders() });
+    if (!r.ok) return send(res, 502, { error: 'Database error' });
+    const rows = await r.json();
+    if (!rows.length || (!admin && rows[0].status !== 'approved')) return send(res, 404, { error: 'Business not found' });
+    return send(res, 200, { business: rows[0] });
+  }
+
   if (q.id !== undefined) {
     const id = parseInt(q.id, 10);
     if (!Number.isInteger(id) || id <= 0) return send(res, 400, { error: 'Invalid id' });

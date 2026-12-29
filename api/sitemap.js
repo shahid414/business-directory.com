@@ -64,7 +64,7 @@ module.exports = async (req, res) => {
   urls.add(base + '/' + slug + '/');
   urls.add(base + '/free-business-directory-' + slug);
   for (const b of businesses) {
-    if (b.slug) urls.add(base + '/' + slug + '/business/' + b.slug + '/');
+    if (b.slug) urls.add(base + '/' + b.slug);
   }
 
   const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
