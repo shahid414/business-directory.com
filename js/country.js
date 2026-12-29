@@ -50,7 +50,8 @@
       COUNTRIES.map(function (c) {
         return '<option value="' + c.code + '">' + c.label + '</option>';
       }).join('') + '</select>';
-    nav.appendChild(wrap);
+    // Header selector hidden by owner request; first-visit picker stays.
+    if (false) nav.appendChild(wrap);
     var sel = wrap.querySelector('select');
     sel.value = window.BDCountry.current();
     sel.addEventListener('change', function () {
