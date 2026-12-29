@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Business Directory USA — Business Listings</title>
+<meta name="description" content="Free business directory USA: find businesses by city and category, or list your business free in USA.">
+<link rel="canonical" href="https://business-directory-theta-nine.vercel.app/free-business-directory-usa">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Business <span>Listings</span></a>
+<nav class="main-nav"><a href="index.html">Home</a>
+<a href="categories.html">Categories</a><a href="blog.html">Blog</a>
+<a href="about.html">About</a><a href="contact.html">Contact</a>
+<a class="btn-add" href="add.html">Add Your Business</a>
+<a href="login.html">Login</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Free Business Directory USA</h1>
+<p>Find businesses in USA by city and category, or list your business free. Search shops, restaurants, hospitals, schools, companies and professional services.</p>
+<p><a class="btn amber" href="/usa">Browse USA Businesses</a>
+<a class="btn secondary" href="add.html">Add Your Business — Free</a></p>
+<h2>Popular Cities in USA</h2>
+<div class="chips"><a class="chip" href="/usa">New York</a><a class="chip" href="/usa">Los Angeles</a><a class="chip" href="/usa">Chicago</a><a class="chip" href="/usa">Houston</a><a class="chip" href="/usa">Phoenix</a><a class="chip" href="/usa">Philadelphia</a><a class="chip" href="/usa">San Antonio</a><a class="chip" href="/usa">San Diego</a></div>
+<h2>Browse by Category</h2>
+<div class="cat-grid" id="catGrid"></div>
+</div></section>
+<script src="js/api.js"></script>
+<script>
+loadCategories('us').then(function (tree) {
+  document.getElementById('catGrid').innerHTML = tree.slice(0,12).map(function (c) {
+    return '<a class="cat-card" href="browse.html' + queryString({ category: c.name, country: 'us' }) + '"><h3>' + esc(c.name) + '</h3><p>Browse businesses</p></a>';
+  }).join('');
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>

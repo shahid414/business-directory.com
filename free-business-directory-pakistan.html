@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Business Directory Pakistan — Business Listings</title>
+<meta name="description" content="Free business directory Pakistan: find businesses by city and category, or list your business free in Pakistan.">
+<link rel="canonical" href="https://business-directory-theta-nine.vercel.app/free-business-directory-pakistan">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Business <span>Listings</span></a>
+<nav class="main-nav"><a href="index.html">Home</a>
+<a href="categories.html">Categories</a><a href="blog.html">Blog</a>
+<a href="about.html">About</a><a href="contact.html">Contact</a>
+<a class="btn-add" href="add.html">Add Your Business</a>
+<a href="login.html">Login</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Free Business Directory Pakistan</h1>
+<p>Find businesses in Pakistan by city and category, or list your business free. Search shops, restaurants, hospitals, schools, companies and professional services.</p>
+<p><a class="btn amber" href="/pakistan">Browse Pakistan Businesses</a>
+<a class="btn secondary" href="add.html">Add Your Business — Free</a></p>
+<h2>Popular Cities in Pakistan</h2>
+<div class="chips"><a class="chip" href="/pakistan">Karachi</a><a class="chip" href="/pakistan">Lahore</a><a class="chip" href="/pakistan">Islamabad</a><a class="chip" href="/pakistan">Faisalabad</a><a class="chip" href="/pakistan">Multan</a><a class="chip" href="/pakistan">Rawalpindi</a><a class="chip" href="/pakistan">Peshawar</a><a class="chip" href="/pakistan">Quetta</a></div>
+<h2>Browse by Category</h2>
+<div class="cat-grid" id="catGrid"></div>
+</div></section>
+<script src="js/api.js"></script>
+<script>
+loadCategories('pk').then(function (tree) {
+  document.getElementById('catGrid').innerHTML = tree.slice(0,12).map(function (c) {
+    return '<a class="cat-card" href="browse.html' + queryString({ category: c.name, country: 'pk' }) + '"><h3>' + esc(c.name) + '</h3><p>Browse businesses</p></a>';
+  }).join('');
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>
