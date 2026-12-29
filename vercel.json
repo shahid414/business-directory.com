@@ -1,26 +1,90 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/add",
+      "destination": "/add.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/browse",
+      "destination": "/browse.html"
+    },
+    {
+      "source": "/business",
+      "destination": "/business.html"
+    },
+    {
+      "source": "/categories",
+      "destination": "/categories.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/postal",
+      "destination": "/postal.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/register.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/free-business-directory-pakistan",
+      "destination": "/free-business-directory-pakistan.html"
+    },
+    {
+      "source": "/free-business-directory-usa",
+      "destination": "/free-business-directory-usa.html"
+    },
+    {
       "source": "/category",
-      "destination": "/categories"
+      "destination": "/categories.html"
     },
     {
       "source": "/search",
-      "destination": "/browse"
+      "destination": "/browse.html"
     },
     {
       "source": "/postal-codes",
-      "destination": "/postal"
+      "destination": "/postal.html"
     },
     {
       "source": "/businesses-in-pakistan",
-      "destination": "/free-business-directory-pakistan"
+      "destination": "/free-business-directory-pakistan.html"
     },
     {
       "source": "/businesses-in-usa",
-      "destination": "/free-business-directory-usa"
+      "destination": "/free-business-directory-usa.html"
     },
     {
       "source": "/sitemap.xml",
@@ -28,39 +92,39 @@
     },
     {
       "source": "/:slug((?!about|add|admin|blog|browse|business|categories|category|contact|dashboard|login|postal|postal-codes|privacy|register|search|terms|usa|pakistan|free-business-directory-pakistan|free-business-directory-usa|businesses-in-pakistan|businesses-in-usa|api|css|js|images|favicon\\.ico|robots\\.txt|sitemap\\.xml)[a-z0-9-]+)",
-      "destination": "/business?slug=:slug"
+      "destination": "/business.html?slug=:slug"
     },
     {
       "source": "/usa",
-      "destination": "/browse?country=us"
+      "destination": "/browse.html?country=us"
     },
     {
       "source": "/usa/:region",
-      "destination": "/browse?country=us&region=:region"
+      "destination": "/browse.html?country=us&region=:region"
     },
     {
       "source": "/usa/:region/:city",
-      "destination": "/browse?country=us&region=:region&city=:city"
+      "destination": "/browse.html?country=us&region=:region&city=:city"
     },
     {
       "source": "/usa/:region/:city/:category",
-      "destination": "/browse?country=us&region=:region&city=:city&category=:category"
+      "destination": "/browse.html?country=us&region=:region&city=:city&category=:category"
     },
     {
       "source": "/pakistan",
-      "destination": "/browse?country=pk"
+      "destination": "/browse.html?country=pk"
     },
     {
       "source": "/pakistan/:region",
-      "destination": "/browse?country=pk&region=:region"
+      "destination": "/browse.html?country=pk&region=:region"
     },
     {
       "source": "/pakistan/:region/:city",
-      "destination": "/browse?country=pk&region=:region&city=:city"
+      "destination": "/browse.html?country=pk&region=:region&city=:city"
     },
     {
       "source": "/pakistan/:region/:city/:category",
-      "destination": "/browse?country=pk&region=:region&city=:city&category=:category"
+      "destination": "/browse.html?country=pk&region=:region&city=:city&category=:category"
     }
   ]
 }
