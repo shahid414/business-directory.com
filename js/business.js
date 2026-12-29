@@ -4,6 +4,7 @@
   var params = new URLSearchParams(window.location.search);
   var id = params.get('id');
   var slug = params.get('slug');
+  slug = slug || location.pathname.split('/')[1];
 
   function notFound() {
     wrap.innerHTML =
