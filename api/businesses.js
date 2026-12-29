@@ -226,6 +226,17 @@ async function handlePost(req, res) {
   });
   if (!r.ok) return send(res, 502, { error: 'Could not save the listing. Please try again.' });
   const rows = await r.json();
+  // Email the owner when a new business is submitted (best-effort).
+  try {
+    await fetch('https://formsubmit.co/ajax/muhammadshahidbut101@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: 'New business added on Business Listings: ' + row.name,
+        message: 'New business submitted for review.\nName: ' + row.name + '\nCity: ' + (row.city || '') + '\nPhone: ' + (row.phone || '') + '\nCategory: ' + (row.category || '') + '\nAdmin: https://business-directory-theta-nine.vercel.app/admin',
+      }),
+    });
+  } catch (e) { /* notification failure must not block submission */ }
   return send(res, 201, { business: rows[0] || null, message: 'Submitted for review' });
 }
 
