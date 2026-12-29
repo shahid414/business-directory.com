@@ -74,6 +74,27 @@ async function countryIdFromCode(raw) {
   return rows.length ? rows[0] : null;
 }
 
+// Listings store category_id; older/form listings may only have the
+// category name in the legacy text column. Resolve both ways so
+// category cards, badges and search agree with the database.
+async function categoryRows() {
+  const r = await fetch(sbUrl('categories?select=id,name'), { headers: sbHeaders() });
+  if (!r.ok) return [];
+  return r.json();
+}
+
+async function enrichCategoryNames(rows) {
+  const list = Array.isArray(rows) ? rows : [rows];
+  if (!list.some((b) => b && !b.category && b.category_id)) return rows;
+  const cats = await categoryRows();
+  const byId = {};
+  cats.forEach((c) => { byId[c.id] = c.name; });
+  list.forEach((b) => {
+    if (b && !b.category && b.category_id && byId[b.category_id]) b.category = byId[b.category_id];
+  });
+  return rows;
+}
+
 function validateFields(body, requireCore) {
   const errors = [];
   const out = {};
@@ -111,6 +132,7 @@ async function handleGet(req, res) {
     if (!admin && biz.status !== 'approved') {
       return send(res, 404, { error: 'Business not found' });
     }
+    await enrichCategoryNames(biz);
     return send(res, 200, { business: biz });
   }
 
@@ -132,25 +154,39 @@ async function handleGet(req, res) {
   }
   if (q.region_id && /^\d+$/.test(q.region_id)) params.set('region_id', 'eq.' + q.region_id);
   if (q.city_id && /^\d+$/.test(q.city_id)) params.set('city_id', 'eq.' + q.city_id);
-  if (q.category) params.set('category', 'eq.' + cleanTerm(q.category));
   if (q.city) params.set('city', 'ilike.*' + cleanTerm(q.city) + '*');
   if (q.postal) params.set('postal_code', 'eq.' + cleanTerm(q.postal));
   if (q.zip) params.set('zip', 'eq.' + cleanTerm(q.zip));
   if (q.featured === 'true') params.set('featured', 'eq.true');
+
+  // Category filter must match category_id (seeded/approved listings)
+  // OR the legacy category text (form submissions), not text alone.
+  let categoryOr = '';
+  if (q.category) {
+    const name = cleanTerm(q.category);
+    const cats = await categoryRows();
+    const match = cats.find((c) => c.name.toLowerCase() === name.toLowerCase());
+    categoryOr = match
+      ? '(category_id.eq.' + match.id + ',category.eq."' + name + '")'
+      : '(category.eq."' + name + '")';
+  }
+  let searchOr = '';
   if (q.search) {
     const term = cleanTerm(q.search);
     if (term) {
-      params.set(
-        'or',
-        '(name.ilike.*' + term + '*,description.ilike.*' + term + '*,services.ilike.*' + term + '*)'
-      );
+      searchOr =
+        '(name.ilike.*' + term + '*,description.ilike.*' + term + '*,services.ilike.*' + term + '*)';
     }
   }
+  if (categoryOr && searchOr) params.set('and', '(or' + categoryOr + ',or' + searchOr + ')');
+  else if (categoryOr) params.set('or', categoryOr);
+  else if (searchOr) params.set('or', searchOr);
   params.set('order', q.sort === 'name' ? 'name.asc' : 'created_at.desc');
 
   const r = await fetch(sbUrl('businesses?' + params.toString()), { headers: sbHeaders() });
   if (!r.ok) return send(res, 502, { error: 'Database error' });
   const rows = await r.json();
+  await enrichCategoryNames(rows);
   return send(res, 200, { businesses: rows });
 }
 
@@ -165,6 +201,11 @@ async function handlePost(req, res) {
     status: 'pending', featured: false, verified_owner: false,
     country_id: country.id, currency: country.currency,
   });
+  if (row.category) {
+    const cats = await categoryRows();
+    const match = cats.find((c) => c.name.toLowerCase() === row.category.toLowerCase());
+    if (match) row.category_id = match.id;
+  }
   if (Number.isInteger(body.region_id)) row.region_id = body.region_id;
   if (Number.isInteger(body.city_id)) row.city_id = body.city_id;
   if (Number.isInteger(body.neighborhood_id)) row.neighborhood_id = body.neighborhood_id;
