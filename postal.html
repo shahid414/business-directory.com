@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postal Code Search — LocalPro Directory</title>
+<meta name="description" content="Find businesses by ZIP code in the USA and postal code in Pakistan.">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+<nav class="main-nav"><a href="index.html">Home</a><a href="browse.html">Browse</a>
+<a href="categories.html">Categories</a><a href="blog.html">Blog</a>
+<a href="about.html">About</a><a href="contact.html">Contact</a>
+<a class="btn-add" href="add.html">Add Your Business</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Find Businesses by Postal Code</h1>
+<p class="section-sub">Enter a ZIP code (USA) or postal code (Pakistan) to see businesses in that area.</p>
+<form class="search-bar" id="postalForm" style="justify-content:flex-start;margin:0;">
+<input type="text" id="postal" placeholder="e.g. 80120 or 60000" aria-label="Postal code">
+<button type="submit">Search</button>
+</form>
+<div class="grid" id="postalGrid" style="margin-top:22px;"></div>
+<p class="muted" id="postalMsg"></p>
+</div></section>
+<script src="js/api.js"></script>
+<script>
+document.getElementById('postalForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var code = document.getElementById('postal').value.trim();
+  var country = window.BDCountry ? window.BDCountry.current() : 'us';
+  var msg = document.getElementById('postalMsg');
+  var grid = document.getElementById('postalGrid');
+  if (!code) return;
+  msg.textContent = 'Searching…';
+  apiGet('/api/businesses?country=' + country + '&postal=' + encodeURIComponent(code))
+    .then(function (data) {
+      var list = data.businesses || [];
+      msg.textContent = list.length ? '' : 'No businesses found for this postal code yet.';
+      grid.innerHTML = list.map(function (b) {
+        return '<article class="biz-card"><h3>' + esc(b.name) + '</h3><p class="muted">' +
+          esc(b.city || '') + ' · ' + esc(b.phone || '') + '</p></article>';
+      }).join('');
+    })
+    .catch(function () { msg.textContent = 'Search failed. Please try again.'; });
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>

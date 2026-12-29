@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Categories — LocalPro Directory</title>
+<meta name="description" content="Browse all business categories in the USA and Pakistan: retail, restaurants, healthcare, education, bank, courier, hotels and more.">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Local<span>Pro</span> Directory</a>
+<nav class="main-nav"><a href="index.html">Home</a><a href="browse.html">Browse</a>
+<span class="nav-drop"><a href="categories.html">Categories</a><span class="nav-menu">
+<a href="browse.html?category=Retail%20%26%20Shopping">Retail &amp; Shopping</a>
+<a href="browse.html?category=Restaurants%20%26%20Cafes">Restaurants &amp; Cafes</a>
+<a href="browse.html?category=Healthcare">Healthcare</a>
+<a href="browse.html?category=Education">Education</a>
+<a href="browse.html?category=Bank">Bank</a>
+<a href="browse.html?category=Home%20Services">Home Services</a>
+<a href="categories.html">All Categories</a>
+</span></span>
+<span class="nav-drop"><a href="browse.html">Directories</a><span class="nav-menu">
+<a href="/pakistan">Pakistan</a>
+<a href="/usa">United States</a>
+</span></span>
+<a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a class="btn-add" href="add.html">Add Your Business</a></nav>
+</div></header>
+<section class="block"><div class="wrap">
+<h1>Business Categories</h1>
+<p class="section-sub">Pick a category to see subcategories and listings.</p>
+<div class="cat-grid" id="catGrid"></div>
+</div></section>
+<script src="js/api.js"></script>
+<script>
+loadCategories().then(function (tree) {
+  document.getElementById('catGrid').innerHTML = tree.map(function (c) {
+    var subs = (c.subcategories || []).map(function (s) { return esc(s.name); }).join(', ');
+    return '<a class="cat-card" href="browse.html' + queryString({ category: c.name }) + '"><h3>' +
+      esc(c.name) + '</h3><p>' + (subs || 'Browse businesses') + '</p></a>';
+  }).join('');
+});
+</script>
+<script src="/js/country.js"></script>
+</body></html>
