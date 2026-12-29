@@ -2,13 +2,65 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/usa", "destination": "/browse?country=us" },
-    { "source": "/usa/:region", "destination": "/browse?country=us&region=:region" },
-    { "source": "/usa/:region/:city", "destination": "/browse?country=us&region=:region&city=:city" },
-    { "source": "/usa/:region/:city/:category", "destination": "/browse?country=us&region=:region&city=:city&category=:category" },
-    { "source": "/pakistan", "destination": "/browse?country=pk" },
-    { "source": "/pakistan/:region", "destination": "/browse?country=pk&region=:region" },
-    { "source": "/pakistan/:region/:city", "destination": "/browse?country=pk&region=:region&city=:city" },
-    { "source": "/pakistan/:region/:city/:category", "destination": "/browse?country=pk&region=:region&city=:city&category=:category" }
+    {
+      "source": "/category",
+      "destination": "/categories"
+    },
+    {
+      "source": "/search",
+      "destination": "/browse"
+    },
+    {
+      "source": "/postal-codes",
+      "destination": "/postal"
+    },
+    {
+      "source": "/businesses-in-pakistan",
+      "destination": "/free-business-directory-pakistan"
+    },
+    {
+      "source": "/businesses-in-usa",
+      "destination": "/free-business-directory-usa"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/:slug((?!about|add|admin|blog|browse|business|categories|category|contact|dashboard|login|postal|postal-codes|privacy|register|search|terms|usa|pakistan|free-business-directory-pakistan|free-business-directory-usa|businesses-in-pakistan|businesses-in-usa|api|css|js|images|favicon\\.ico|robots\\.txt|sitemap\\.xml)[a-z0-9-]+)",
+      "destination": "/business?slug=:slug"
+    },
+    {
+      "source": "/usa",
+      "destination": "/browse?country=us"
+    },
+    {
+      "source": "/usa/:region",
+      "destination": "/browse?country=us&region=:region"
+    },
+    {
+      "source": "/usa/:region/:city",
+      "destination": "/browse?country=us&region=:region&city=:city"
+    },
+    {
+      "source": "/usa/:region/:city/:category",
+      "destination": "/browse?country=us&region=:region&city=:city&category=:category"
+    },
+    {
+      "source": "/pakistan",
+      "destination": "/browse?country=pk"
+    },
+    {
+      "source": "/pakistan/:region",
+      "destination": "/browse?country=pk&region=:region"
+    },
+    {
+      "source": "/pakistan/:region/:city",
+      "destination": "/browse?country=pk&region=:region&city=:city"
+    },
+    {
+      "source": "/pakistan/:region/:city/:category",
+      "destination": "/browse?country=pk&region=:region&city=:city&category=:category"
+    }
   ]
 }
