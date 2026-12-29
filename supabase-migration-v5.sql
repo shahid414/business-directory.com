@@ -2,7 +2,7 @@
 insert into categories (name, slug, parent_id, sort_order, is_active)
 select v.name, v.slug, null, v.ord, true
 from (values
-  ('Hospital','hospital',101),
+  ('Hospital','hospitals',101),
   ('Shopping & Retail Chains','shopping-retail-chains',102),
   ('Technology','technology',103),
   ('Courier & Cargo Companies','courier-cargo-companies',104),
