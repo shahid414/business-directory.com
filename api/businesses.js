@@ -134,6 +134,8 @@ async function handleGet(req, res) {
   if (q.city_id && /^\d+$/.test(q.city_id)) params.set('city_id', 'eq.' + q.city_id);
   if (q.category) params.set('category', 'eq.' + cleanTerm(q.category));
   if (q.city) params.set('city', 'ilike.*' + cleanTerm(q.city) + '*');
+  if (q.postal) params.set('postal_code', 'eq.' + cleanTerm(q.postal));
+  if (q.zip) params.set('zip', 'eq.' + cleanTerm(q.zip));
   if (q.featured === 'true') params.set('featured', 'eq.true');
   if (q.search) {
     const term = cleanTerm(q.search);
