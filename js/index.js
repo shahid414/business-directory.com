@@ -12,7 +12,7 @@
   var chipsEl = document.getElementById('categoryChips');
   function renderChips(names) {
     chipsEl.innerHTML = names.map(function (c) {
-      return '<a class="chip" href="browse.html' + queryString({ category: c }) + '">' + esc(c) + '</a>';
+      return '<a class="cat-card" href="browse.html' + queryString({ category: c }) + '"><h3>' + esc(c) + '</h3><p>Browse businesses</p></a>';
     }).join('');
   }
   renderChips(CATEGORIES);
