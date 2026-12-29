@@ -406,3 +406,7 @@ table.simple th { color: var(--ink-soft); font-size: 0.8rem; text-transform: upp
 .nav-menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; }
 .nav-menu a:hover { background: var(--teal-soft); }
 .nav-drop:hover .nav-menu, .nav-drop:focus-within .nav-menu { display: block; }
+
+/* Keep Add Your Business + Login on one line */
+.main-nav { display: flex; align-items: center; gap: 18px; flex-wrap: nowrap; white-space: nowrap; }
+.main-nav .btn-add { white-space: nowrap; }
