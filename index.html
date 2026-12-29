@@ -6,6 +6,42 @@
 <title>Business Listings — Find Trusted Local Businesses</title>
 <meta name="description" content="Search local businesses by service and city. Plumbers, drain cleaning, appliance repair, electricians and more — with phone numbers, hours and directions.">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://business-directory-theta-nine.vercel.app/#organization",
+      "name": "Business Listings",
+      "url": "https://business-directory-theta-nine.vercel.app",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "muhammadshahidbut101@gmail.com",
+        "contactType": "customer support",
+        "areaServed": ["PK", "US"],
+        "availableLanguage": ["English", "Urdu"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://business-directory-theta-nine.vercel.app/#website",
+      "url": "https://business-directory-theta-nine.vercel.app",
+      "name": "Business Listings",
+      "description": "Free Business Directory for Pakistan and the USA",
+      "publisher": { "@id": "https://business-directory-theta-nine.vercel.app/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://business-directory-theta-nine.vercel.app/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
