@@ -218,6 +218,10 @@ async function handlePost(req, res) {
   if (Number.isInteger(body.city_id)) row.city_id = body.city_id;
   if (Number.isInteger(body.neighborhood_id)) row.neighborhood_id = body.neighborhood_id;
   if (!row.price_tier) row.price_tier = '$$';
+  // Map form fields to real columns; drop fields with no column.
+  if (row.zip) row.postal_code = row.zip;
+  delete row.zip; delete row.state;
+  if (typeof row.hours === 'string') row.hours = row.hours ? { note: row.hours } : {};
   if (!row.slug) row.slug = String(row.name || 'business').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '-' + String(row.city || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36);
 
   const r = await fetch(sbUrl('businesses'), {
