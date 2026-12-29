@@ -218,6 +218,7 @@ async function handlePost(req, res) {
   if (Number.isInteger(body.city_id)) row.city_id = body.city_id;
   if (Number.isInteger(body.neighborhood_id)) row.neighborhood_id = body.neighborhood_id;
   if (!row.price_tier) row.price_tier = '$$';
+  if (!row.slug) row.slug = String(row.name || 'business').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '-' + String(row.city || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36);
 
   const r = await fetch(sbUrl('businesses'), {
     method: 'POST',
