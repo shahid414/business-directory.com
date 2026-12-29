@@ -104,8 +104,12 @@ function bizCard(b) {
   var phone = b.phone
     ? '<a class="btn small secondary" href="tel:' + esc(String(b.phone).replace(/[^+\d]/g, '')) + '">Call ' + esc(b.phone) + '</a>'
     : '';
+  var initials = String(b.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join('');
+  var img = b.logo_url
+    ? '<img class="card-img" src="' + esc(b.logo_url) + '" alt="' + esc(b.name) + '" loading="lazy">'
+    : '<div class="card-img card-avatar" aria-hidden="true">' + esc(initials) + '</div>';
   return (
-    '<article class="card">' +
+    '<article class="card">' + img +
     '<div>' + badges + '</div>' +
     '<h3><a href="business.html?id=' + encodeURIComponent(b.id) + '">' + esc(b.name) + '</a></h3>' +
     '<div class="meta">' + esc(cityLine(b)) + (b.price_tier ? ' &middot; ' + esc(b.price_tier) : '') + '</div>' +
