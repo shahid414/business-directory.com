@@ -11,16 +11,20 @@
 
   var chipsEl = document.getElementById('categoryChips');
   function renderChips(names) {
+    var country = window.BDCountry ? window.BDCountry.current() : 'us';
     chipsEl.innerHTML = names.map(function (c) {
-      return '<a class="cat-card" href="browse.html' + queryString({ category: c }) + '"><h3>' + esc(c) + '</h3><p>Browse businesses</p></a>';
+      return '<a class="cat-card" href="browse.html' + queryString({ country: country, category: c }) + '"><h3>' + esc(c) + '</h3><p>Browse businesses</p></a>';
     }).join('');
   }
-  renderChips(CATEGORIES);
+  // Real categories from the database only; the old hardcoded service
+  // list is a fallback if the API fails, never shown first.
   loadCategories().then(function (tree) {
     if (tree && tree.length) {
       renderChips(tree.map(function (c) { return c.name; }));
       var statCats = document.getElementById('statCats');
       if (statCats) statCats.textContent = tree.length;
+    } else {
+      renderChips(CATEGORIES);
     }
   });
 
@@ -29,13 +33,12 @@
       var list = data.businesses || [];
 
       document.getElementById('statTotal').textContent = list.length;
-      var cats = {};
+      // statCats is set from the categories API above; do not overwrite
+      // it here with only the categories that have listings so far.
       var cities = {};
       list.forEach(function (b) {
-        if (b.category) cats[b.category] = true;
         if (b.city) cities[b.city.toLowerCase()] = true;
       });
-      document.getElementById('statCats').textContent = Object.keys(cats).length;
       document.getElementById('statCities').textContent = Object.keys(cities).length;
 
       var featured = list.filter(function (b) { return b.featured; });
