@@ -51,6 +51,12 @@
     btn.textContent = 'Submitting…';
     apiPost('/api/businesses', payload)
       .then(function () {
+        // Notify owner by email (browser-side, best-effort).
+        fetch('https://formsubmit.co/ajax/muhammadshahidbut101@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'New business added: ' + payload.name, message: 'Name: ' + payload.name + '\nCity: ' + payload.city + '\nPhone: ' + payload.phone + '\nCategory: ' + payload.category }),
+        }).catch(function () {});
         form.reset();
         showNotice(
           notice,
