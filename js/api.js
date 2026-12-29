@@ -120,10 +120,10 @@ function bizCard(b) {
 // Categories come from the database (general directory); the
 // hardcoded list above is only a fallback if the API is down.
 var CATEGORY_TREE = {};
-function loadCategories() {
+function loadCategories(forceCountry) {
   // Country-scoped: Pakistan-only categories (e.g. NADRA Offices)
   // must not appear for USA visitors, and vice versa.
-  var country = window.BDCountry ? window.BDCountry.current() : 'us';
+  var country = forceCountry || (window.BDCountry ? window.BDCountry.current() : 'us');
   if (CATEGORY_TREE[country]) return Promise.resolve(CATEGORY_TREE[country]);
   return apiGet('/api/categories?country=' + country).then(function (data) {
     CATEGORY_TREE[country] = data.categories || [];
