@@ -43,14 +43,14 @@
       var s = session();
       return s && s.access_token ? s.access_token : null;
     },
-    register: function (email, password, displayName, country) {
+    register: function (email, password, displayName, country, extra) {
       return fetch(authUrl('signup'), {
         method: 'POST',
         headers: headers(),
         body: JSON.stringify({
           email: email,
           password: password,
-          data: { display_name: displayName || '', country: country || 'us' },
+          data: Object.assign({ display_name: displayName || '', country: country || 'us' }, extra || {}),
         }),
       }).then(function (r) {
         return r.json().then(function (data) {
