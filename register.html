@@ -20,10 +20,23 @@
 <div class="field"><label for="country">Country</label>
 <select id="country"><option value="us">United States</option>
 <option value="pk">Pakistan</option></select></div>
+<div class="field"><label for="phone">Phone / WhatsApp</label>
+<input type="tel" id="phone" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></div>
+<div class="field"><label for="businessName">Business Name</label>
+<input type="text" id="businessName" autocomplete="organization"></div>
+<div class="field"><label for="city">City</label>
+<input type="text" id="city" autocomplete="address-level2"></div>
+<div class="field"><label for="address">Business Address</label>
+<input type="text" id="address" autocomplete="street-address"></div>
+<div class="field"><label for="website">Website (optional)</label>
+<input type="url" id="website" placeholder="https://"></div>
 <div class="field"><label for="email">Email</label>
 <input type="email" id="email" required autocomplete="email"></div>
 <div class="field"><label for="password">Password</label>
 <input type="password" id="password" required minlength="8" autocomplete="new-password"></div>
+<div class="field"><label for="confirmPassword">Confirm Password</label>
+<input type="password" id="confirmPassword" required minlength="8" autocomplete="new-password"></div>
+<div class="field"><label><input type="checkbox" id="agree" required> I agree to the Terms and Privacy Policy</label></div>
 <button type="submit" class="btn-primary">Create Account</button>
 <p>Already registered? <a href="login.html">Login</a></p>
 </form><p class="terms">By continuing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></div></div></div></section>
@@ -33,10 +46,12 @@
 document.getElementById('registerForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var notice = document.getElementById('formNotice');
+  if (document.getElementById('password').value !== document.getElementById('confirmPassword').value) { notice.textContent = 'Passwords do not match.'; notice.classList.remove('hidden'); return; }
+  if (!document.getElementById('agree').checked) { notice.textContent = 'Please agree to the Terms.'; notice.classList.remove('hidden'); return; }
   BDAuth.register(document.getElementById('email').value.trim(),
                   document.getElementById('password').value,
                   document.getElementById('displayName').value.trim(),
-                  document.getElementById('country').value)
+                  document.getElementById('country').value, { phone: document.getElementById('phone').value.trim(), business_name: document.getElementById('businessName').value.trim(), city: document.getElementById('city').value.trim(), address: document.getElementById('address').value.trim(), website: document.getElementById('website').value.trim() })
     .then(function (data) {
       if (data.access_token) { location.href = '/dashboard.html'; return; }
       notice.textContent = 'Account created. Please check your email to confirm, then login.';
