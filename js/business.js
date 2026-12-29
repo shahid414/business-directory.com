@@ -1,7 +1,9 @@
 // Business detail page: /business.html?id=<id>
 (function () {
   var wrap = document.getElementById('detailWrap');
-  var id = new URLSearchParams(window.location.search).get('id');
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  var slug = params.get('slug');
 
   function notFound() {
     wrap.innerHTML =
@@ -10,12 +12,12 @@
       '<p><a class="btn" href="browse.html">Browse Businesses</a></p></div>';
   }
 
-  if (!id) {
+  if (!id && !slug) {
     notFound();
     return;
   }
 
-  apiGet('/api/businesses' + queryString({ id: id }))
+  apiGet('/api/businesses' + queryString(id ? { id: id } : { slug: slug }))
     .then(function (data) {
       var b = data.business;
       if (!b) return notFound();
