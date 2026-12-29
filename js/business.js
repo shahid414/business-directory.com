@@ -19,7 +19,7 @@
     .then(function (data) {
       var b = data.business;
       if (!b) return notFound();
-      document.title = b.name + ' — LocalPro Directory';
+      document.title = b.name + ' — Business Listings';
 
       var fullAddress = [b.address, b.city, b.state, b.zip].filter(Boolean).join(', ');
       var mapsUrl =

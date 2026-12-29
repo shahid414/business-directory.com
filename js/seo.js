@@ -59,19 +59,19 @@
     var place = city || region || p.country.name;
     var title, desc;
     if (category && city) {
-      title = category + ' in ' + city + ', ' + region + ' | LocalPro Directory';
+      title = category + ' in ' + city + ', ' + region + ' | Business Listings';
       desc = 'Find trusted ' + category.toLowerCase() + ' in ' + city + ', ' +
         region + ', ' + p.country.name + '. Browse local businesses, hours, phone numbers and services.';
     } else if (city) {
-      title = 'Businesses in ' + city + ', ' + region + ' | LocalPro Directory';
+      title = 'Businesses in ' + city + ', ' + region + ' | Business Listings';
       desc = 'Browse local businesses in ' + city + ', ' + region + ', ' +
         p.country.name + '. Find services, hours and contact details near you.';
     } else if (region) {
-      title = 'Businesses in ' + region + ', ' + p.country.name + ' | LocalPro Directory';
+      title = 'Businesses in ' + region + ', ' + p.country.name + ' | Business Listings';
       desc = 'Find local businesses across ' + region + ', ' + p.country.name +
         '. Browse by city and category to find trusted services near you.';
     } else {
-      title = 'Business Directory ' + p.country.name + ' | LocalPro Directory';
+      title = 'Business Directory ' + p.country.name + ' | Business Listings';
       desc = 'Find trusted local businesses across ' + p.country.name +
         '. Browse by region, city and category, or add your business for free.';
     }
