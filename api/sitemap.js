@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
   const base = siteUrl(req);
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
 
-  if (!q.country) {
+  if (!q.country && !q.static) {
     return res.status(200).send(
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
