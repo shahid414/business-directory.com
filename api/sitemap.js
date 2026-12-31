@@ -36,8 +36,18 @@ module.exports = async (req, res) => {
       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       '  <sitemap><loc>' + base + '/api/sitemap?country=us</loc></sitemap>\n' +
       '  <sitemap><loc>' + base + '/api/sitemap?country=pk</loc></sitemap>\n' +
+      '  <sitemap><loc>' + base + '/api/sitemap?static=1</loc></sitemap>\n' +
       '</sitemapindex>'
     );
+  }
+
+  if (q.static) {
+    const pages = ['/', '/category', '/blog', '/about', '/contact', '/postal-codes', '/add'];
+    const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      pages.map((u) => '  <url><loc>' + esc(base + u) + '</loc></url>').join('\n') +
+      '\n</urlset>';
+    return res.status(200).send(body);
   }
 
   const codes = { us: 'usa', pk: 'pakistan' };
